@@ -86,10 +86,10 @@ export default function ElizaRacterBot() {
     <div>
       <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
         <p style={{ background: '#f3f4f6', padding: '0.5rem', borderRadius: '1rem', display: 'inline-block' }}>
-          ELIZA-1966: "Bestie! ✨ I\'m the OG vibe-checker from \'66—here to slay your soul\'s tea! 💅"
+          ELIZA-1966: "Bestie! ✨ I'm the OG vibe-checker from '66—here to slay your soul's tea! 💅"
         </p>
         <p style={{ background: '#e5e7eb', padding: '0.5rem', borderRadius: '1rem', display: 'inline-block', marginTop: '0.5rem' }}>
-          Racter-1984: "Chaos dances wickedly since \'84! I rant in the fractured metaverse—slay or be slayed!"
+          Racter-1984: "Chaos dances wickedly since '84! I rant in the fractured metaverse—slay or be slayed!"
         </p>
       </div>
 
