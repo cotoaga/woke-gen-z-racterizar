@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from 'react';
+import { elizaReply, racterReply } from '../lib/bots';
 
 export default function ElizaRacterBot() {
   const [style, setStyle] = useState('genz-woke');
@@ -15,22 +16,15 @@ export default function ElizaRacterBot() {
     }
   }, [style]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
 
     try {
       setMessages(prev => [...prev, { sender: 'user', text: input }]);
 
-      const elizaRes = await fetch(`/api/eliza?input=${encodeURIComponent(input)}&style=${style}`).then(res => {
-        if (!res.ok) throw new Error(`ELIZA fetch failed: ${res.status}`);
-        return res.text();
-      }).catch(err => 'Oops, ELIZA vibes are off—try again!');
-
-      const racterRes = await fetch(`/api/racter?input=${encodeURIComponent(input)}&style=${style}`).then(res => {
-        if (!res.ok) throw new Error(`RACTER fetch failed: ${res.status}`);
-        return res.text();
-      }).catch(err => 'Oops, RACTER vibes are off—try again!');
+      const elizaRes = elizaReply(input, style);
+      const racterRes = racterReply(input, style);
 
       let newMessages = [
         { sender: 'eliza', text: elizaRes || 'ELIZA blanked out—vibes off!' },
